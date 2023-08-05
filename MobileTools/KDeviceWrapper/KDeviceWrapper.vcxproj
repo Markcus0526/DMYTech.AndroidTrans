@@ -1,0 +1,778 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="DEV_TEST_32|Win32">
+      <Configuration>DEV_TEST_32</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="DEV_TEST_32|x64">
+      <Configuration>DEV_TEST_32</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="DEV_TEST_64|Win32">
+      <Configuration>DEV_TEST_64</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="DEV_TEST_64|x64">
+      <Configuration>DEV_TEST_64</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="KDW_Release_Leak|Win32">
+      <Configuration>KDW_Release_Leak</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="KDW_Release_Leak|x64">
+      <Configuration>KDW_Release_Leak</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="ReleaseLeak|Win32">
+      <Configuration>ReleaseLeak</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="ReleaseLeak|x64">
+      <Configuration>ReleaseLeak</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{E1A696A9-7582-4F7D-A5A3-5ECDA8EDC4C0}</ProjectGuid>
+    <RootNamespace>KDeviceWrapper</RootNamespace>
+    <Keyword>MFCDLLProj</Keyword>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <CharacterSet>Unicode</CharacterSet>
+    <UseOfMfc>Static</UseOfMfc>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='DEV_TEST_64|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <CharacterSet>MultiByte</CharacterSet>
+    <UseOfMfc>Static</UseOfMfc>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='DEV_TEST_32|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <CharacterSet>MultiByte</CharacterSet>
+    <UseOfMfc>Static</UseOfMfc>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <CharacterSet>MultiByte</CharacterSet>
+    <UseOfMfc>Static</UseOfMfc>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='DEV_TEST_64|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <CharacterSet>MultiByte</CharacterSet>
+    <UseOfMfc>Static</UseOfMfc>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='DEV_TEST_32|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <CharacterSet>MultiByte</CharacterSet>
+    <UseOfMfc>Static</UseOfMfc>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>false</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+    <UseOfMfc>Static</UseOfMfc>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='KDW_Release_Leak|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>false</WholeProgramOptimization>
+    <CharacterSet>MultiByte</CharacterSet>
+    <UseOfMfc>Static</UseOfMfc>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='ReleaseLeak|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>false</WholeProgramOptimization>
+    <CharacterSet>MultiByte</CharacterSet>
+    <UseOfMfc>Static</UseOfMfc>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>MultiByte</CharacterSet>
+    <UseOfMfc>Static</UseOfMfc>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='KDW_Release_Leak|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>MultiByte</CharacterSet>
+    <UseOfMfc>Static</UseOfMfc>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='ReleaseLeak|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>MultiByte</CharacterSet>
+    <UseOfMfc>Static</UseOfMfc>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='DEV_TEST_64|Win32'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='DEV_TEST_32|Win32'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='DEV_TEST_64|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='DEV_TEST_32|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='KDW_Release_Leak|Win32'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='ReleaseLeak|Win32'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='KDW_Release_Leak|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='ReleaseLeak|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <LinkIncremental>true</LinkIncremental>
+    <OutDir>$(SolutionDir)$(Configuration)\</OutDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='DEV_TEST_64|Win32'">
+    <LinkIncremental>true</LinkIncremental>
+    <OutDir>..\Bin\</OutDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='DEV_TEST_32|Win32'">
+    <LinkIncremental>true</LinkIncremental>
+    <OutDir>..\Bin\</OutDir>
+    <ExecutablePath>G:\Program Files (x86)\Visual Leak Detector\bin\Win32;$(ExecutablePath)</ExecutablePath>
+    <IncludePath>G:\Program Files (x86)\Visual Leak Detector\bin\Win32;$(VCInstallDir)include;$(VCInstallDir)atlmfc\include;$(WindowsSdkDir)include;$(FrameworkSDKDir)\include;</IncludePath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <LinkIncremental>true</LinkIncremental>
+    <OutDir>..\Bin\</OutDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='DEV_TEST_64|x64'">
+    <LinkIncremental>true</LinkIncremental>
+    <OutDir>..\Bin\</OutDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='DEV_TEST_32|x64'">
+    <LinkIncremental>true</LinkIncremental>
+    <OutDir>..\Bin\</OutDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <LinkIncremental>true</LinkIncremental>
+    <OutDir>$(SolutionDir)$(Configuration)\</OutDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='KDW_Release_Leak|Win32'">
+    <LinkIncremental>true</LinkIncremental>
+    <OutDir>..\Bin\</OutDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='ReleaseLeak|Win32'">
+    <LinkIncremental>true</LinkIncremental>
+    <OutDir>..\Bin\</OutDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <LinkIncremental>true</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='KDW_Release_Leak|x64'">
+    <LinkIncremental>true</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='ReleaseLeak|x64'">
+    <LinkIncremental>true</LinkIncremental>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>WIN32;_WINDOWS;_DEBUG;_USRDLL;plist_STATIC;_AFXDLL;TAGLIB_NO_CONFIG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>libplist\include\;.\libcnary\include\;.\glib-2.0\include\;.\glib-2.0\lib\include\;.\libzip\;.\;.\CommonDataClasses\;.\ITDB\;.\ITDB\libgpod\;.\MediaDB\;.\ITDB\sha1\;.\ITDB\mp3\;%(AdditionalIncludeDirectories);.\CommonFunctions;.\MediaInfo;LoadToDevice</AdditionalIncludeDirectories>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <ModuleDefinitionFile>.\KDeviceWrapper.def</ModuleDefinitionFile>
+      <OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+      <AdditionalLibraryDirectories>.\vendors\gnutls\lib;.\vendors\libgcc\lib;.\vendors\zlib\lib;.\vendors\openssl\lib;.\vendors\libxml2\lib;.\vendors\iconv\lib;.\glib-2.0\lib\;.\lib\;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>libplist_2005.lib;libcnary_2005.lib;libxmlS.lib;gdiplus.lib;glib-2.0.lib;gmodule-2.0.lib;gio-2.0.lib;gobject-2.0.lib;gthread-2.0.lib;ZipLib.lib;sqlite3.lib;Version.lib;wiaguid.lib;PortableDeviceGUIDs.lib</AdditionalDependencies>
+      <IgnoreSpecificDefaultLibraries>libcmtd.lib</IgnoreSpecificDefaultLibraries>
+      <TargetMachine>MachineX86</TargetMachine>
+    </Link>
+    <Midl>
+      <MkTypLibCompatible>false</MkTypLibCompatible>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </Midl>
+    <ResourceCompile>
+      <Culture>0x0409</Culture>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Lib>
+      <IgnoreSpecificDefaultLibraries>nafxcwd.lib; libcmtd.lib; </IgnoreSpecificDefaultLibraries>
+    </Lib>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='DEV_TEST_64|Win32'">
+    <ClCompile>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>WIN32;_WINDOWS;_DEBUG;_USRDLL;plist_STATIC;DEV_TEST;_AFXDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>.\ITDB\;.\ITDB\libgpod\;..\libzip\;..\glib-2.0\include\;..\glib-2.0\lib\include\;..\libplist\include\;..\taglib-1.8\;..\taglib-1.8\taglib\;..\taglib-1.8\taglib\mpeg\;..\taglib-1.8\taglib\mpeg\id3v2;..\taglib-1.8\taglib\toolkit\;..\taglib-1.8\taglib\wavpack\;..\taglib-1.8\taglib\mp4\;..\taglib-1.8\taglib\mod\;.\;.\CommonFunctions\;.\CommonDataClasses\;..\libcnary\include\;.\MediaDB\;.\ITDB\sha1\;C:\Program Files (x86)\Visual Leak Detector\include;C:\Program Files (x86)\QuickTime SDK\CIncludes;C:\Program Files %28x86%29\QuickTime SDK\CIncludes\GNUCompatibility;C:\Program Files %28x86%29\QuickTime SDK\CIncludes\otherDef</AdditionalIncludeDirectories>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <ModuleDefinitionFile>.\KDeviceWrapper.def</ModuleDefinitionFile>
+      <OutputFile>..\Bin\$(TargetName)$(TargetExt)</OutputFile>
+      <AdditionalLibraryDirectories>C:\Program Files (x86)\Visual Leak Detector\bin\Win32;C:\Program Files (x86)\Visual Leak Detector\lib\Win32;..\taglib-1.8\lib;..\taglib-1.8\taglib\Debug;..\vendors\gnutls\lib;..\vendors\libgcc\lib;..\vendors\zlib\lib;..\vendors\openssl\lib;..\vendors\libxml2\lib;..\vendors\iconv\lib;..\glib-2.0\lib\;.\lib\;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>..\Bin\libplist_2005.lib;..\Bin\libcnary_2005.lib;libxml2.lib;vld.lib;gdiplus.lib;glib-2.0.lib;gmodule-2.0.lib;gio-2.0.lib;gobject-2.0.lib;gthread-2.0.lib;ZipLib.lib;sqlite3.lib;version.lib;</AdditionalDependencies>
+      <IgnoreSpecificDefaultLibraries>libcmtd.lib</IgnoreSpecificDefaultLibraries>
+      <TargetMachine>MachineX86</TargetMachine>
+    </Link>
+    <Midl>
+      <MkTypLibCompatible>false</MkTypLibCompatible>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </Midl>
+    <ResourceCompile>
+      <Culture>0x0409</Culture>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Lib>
+      <IgnoreSpecificDefaultLibraries>nafxcwd.lib; libcmtd.lib; </IgnoreSpecificDefaultLibraries>
+    </Lib>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='DEV_TEST_32|Win32'">
+    <ClCompile>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>WIN32;_WINDOWS;_DEBUG;_USRDLL;plist_STATIC;_AFXDLL;DEV_TEST;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>..\libplist\include\;.\;.\CommonDataClasses\;..\libcnary\include\;.\ITDB\;.\ITDB\libgpod\;.\MediaDB\;..\glib-2.0\include\;..\glib-2.0\lib\include\;..\libzip\;.\ITDB\sha1\;.\ITDB\mp3\;..\taglib-1.8\;..\taglib-1.8\taglib\;..\taglib-1.8\taglib\mpeg;..\taglib-1.8\taglib\mpeg\id3v2;..\taglib-1.8\taglib\toolkit\;G:\Program Files (x86)\Visual Leak Detector\include;.\CommonFunctions;..\taglib-1.8\taglib\mp4;..\taglib-1.8\taglib\mod;..\taglib-1.8\taglib\wavpack;QuickTime\CIncludes</AdditionalIncludeDirectories>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <ModuleDefinitionFile>.\KDeviceWrapper.def</ModuleDefinitionFile>
+      <OutputFile>..\Bin\$(TargetName)$(TargetExt)</OutputFile>
+      <AdditionalLibraryDirectories>G:\Program Files (x86)\Visual Leak Detector\lib\Win32;..\taglib-1.8\lib\;..\vendors\gnutls\lib;..\vendors\libgcc\lib;..\vendors\zlib\lib;..\vendors\openssl\lib;..\vendors\libxml2\lib;..\vendors\iconv\lib;..\glib-2.0\lib\;lib\;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>libplist_2005.lib;libcnary_2005.lib;libxml2.lib;vld.lib;gdiplus.lib;glib-2.0.lib;gmodule-2.0.lib;gio-2.0.lib;gobject-2.0.lib;gthread-2.0.lib;ZipLib.lib;sqlite3.lib;version.lib;</AdditionalDependencies>
+      <IgnoreSpecificDefaultLibraries>libcmtd.lib</IgnoreSpecificDefaultLibraries>
+      <TargetMachine>MachineX86</TargetMachine>
+    </Link>
+    <Midl>
+      <MkTypLibCompatible>false</MkTypLibCompatible>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </Midl>
+    <ResourceCompile>
+      <Culture>0x0409</Culture>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Lib>
+      <IgnoreSpecificDefaultLibraries>nafxcwd.lib; libcmtd.lib; </IgnoreSpecificDefaultLibraries>
+    </Lib>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>WIN32;_WINDOWS;_DEBUG;_USRDLL;plist_STATIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>..\libplist\include\;.\;.\CommonDataClasses\;..\libcnary\include\;.\PListClasses\;C:\Program Files %28x86%29\Visual Leak Detector\include</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <ModuleDefinitionFile>.\KDeviceWrapper.def</ModuleDefinitionFile>
+      <OutputFile>..\Bin\$(TargetName)$(TargetExt)</OutputFile>
+      <AdditionalLibraryDirectories>C:\Program Files %28x86%29\Visual Leak Detector\bin\Win64;C:\Program Files %28x86%29\Visual Leak Detector\lib\Win64;..\vendors\gnutls\lib;..\vendors\libgcc\lib;..\vendors\zlib\lib;..\vendors\openssl\lib;..\vendors\libxml2\lib;..\vendors\iconv\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>..\Bin\libplist_2005.lib;..\Bin\libcnary_2005.lib;libxml2.lib;vld.lib</AdditionalDependencies>
+      <IgnoreSpecificDefaultLibraries>
+      </IgnoreSpecificDefaultLibraries>
+    </Link>
+    <Midl>
+      <MkTypLibCompatible>false</MkTypLibCompatible>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </Midl>
+    <ResourceCompile>
+      <Culture>0x0409</Culture>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Lib>
+      <IgnoreSpecificDefaultLibraries>nafxcwd.lib; libcmtd.lib; </IgnoreSpecificDefaultLibraries>
+    </Lib>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='DEV_TEST_64|x64'">
+    <ClCompile>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>WIN32;_WINDOWS;_DEBUG;_USRDLL;plist_STATIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>..\libplist\include\;.\;.\CommonDataClasses\;..\libcnary\include\;.\PListClasses\;C:\Program Files %28x86%29\Visual Leak Detector\include</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <ModuleDefinitionFile>.\KDeviceWrapper.def</ModuleDefinitionFile>
+      <OutputFile>..\Bin\$(TargetName)$(TargetExt)</OutputFile>
+      <AdditionalLibraryDirectories>C:\Program Files %28x86%29\Visual Leak Detector\bin\Win64;C:\Program Files %28x86%29\Visual Leak Detector\lib\Win64;..\vendors\gnutls\lib;..\vendors\libgcc\lib;..\vendors\zlib\lib;..\vendors\openssl\lib;..\vendors\libxml2\lib;..\vendors\iconv\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>..\Bin\libplist_2005.lib;..\Bin\libcnary_2005.lib;libxml2.lib;vld.lib</AdditionalDependencies>
+      <IgnoreSpecificDefaultLibraries>
+      </IgnoreSpecificDefaultLibraries>
+    </Link>
+    <Midl>
+      <MkTypLibCompatible>false</MkTypLibCompatible>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </Midl>
+    <ResourceCompile>
+      <Culture>0x0409</Culture>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Lib>
+      <IgnoreSpecificDefaultLibraries>nafxcwd.lib; libcmtd.lib; </IgnoreSpecificDefaultLibraries>
+    </Lib>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='DEV_TEST_32|x64'">
+    <ClCompile>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>WIN32;_WINDOWS;_DEBUG;_USRDLL;plist_STATIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>..\libplist\include\;.\;.\CommonDataClasses\;..\libcnary\include\;.\PListClasses\;C:\Program Files %28x86%29\Visual Leak Detector\include</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <ModuleDefinitionFile>.\KDeviceWrapper.def</ModuleDefinitionFile>
+      <OutputFile>..\Bin\$(TargetName)$(TargetExt)</OutputFile>
+      <AdditionalLibraryDirectories>C:\Program Files %28x86%29\Visual Leak Detector\bin\Win64;C:\Program Files %28x86%29\Visual Leak Detector\lib\Win64;..\vendors\gnutls\lib;..\vendors\libgcc\lib;..\vendors\zlib\lib;..\vendors\openssl\lib;..\vendors\libxml2\lib;..\vendors\iconv\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>..\Bin\libplist_2005.lib;..\Bin\libcnary_2005.lib;libxml2.lib;vld.lib</AdditionalDependencies>
+      <IgnoreSpecificDefaultLibraries>
+      </IgnoreSpecificDefaultLibraries>
+    </Link>
+    <Midl>
+      <MkTypLibCompatible>false</MkTypLibCompatible>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </Midl>
+    <ResourceCompile>
+      <Culture>0x0409</Culture>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Lib>
+      <IgnoreSpecificDefaultLibraries>nafxcwd.lib; libcmtd.lib; </IgnoreSpecificDefaultLibraries>
+    </Lib>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <Optimization>Disabled</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>false</IntrinsicFunctions>
+      <PreprocessorDefinitions>WIN32;_WINDOWS;NDEBUG;_USRDLL;plist_STATIC;_AFXDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>libplist\include\;.\libcnary\include\;.\glib-2.0\include\;.\glib-2.0\lib\include\;.\libzip\;.\;.\CommonDataClasses\;.\ITDB\;.\ITDB\libgpod\;.\MediaDB\;.\ITDB\sha1\;.\ITDB\mp3\;%(AdditionalIncludeDirectories);.\CommonFunctions;.\MediaInfo;LoadToDevice</AdditionalIncludeDirectories>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <InlineFunctionExpansion>Default</InlineFunctionExpansion>
+      <MinimalRebuild>false</MinimalRebuild>
+      <StringPooling>true</StringPooling>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableCOMDATFolding>
+      </EnableCOMDATFolding>
+      <OptimizeReferences>
+      </OptimizeReferences>
+      <ModuleDefinitionFile>.\KDeviceWrapper.def</ModuleDefinitionFile>
+      <AdditionalLibraryDirectories>.\vendors\gnutls\lib;.\vendors\libgcc\lib;.\vendors\zlib\lib;.\vendors\openssl\lib;.\vendors\libxml2\lib;.\vendors\iconv\lib;.\glib-2.0\lib\;.\lib\;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>libxmlS.lib;libplist_2005.lib;libcnary_2005.lib;gdiplus.lib;glib-2.0.lib;gmodule-2.0.lib;gio-2.0.lib;gobject-2.0.lib;gthread-2.0.lib;sqlite3.lib;version.lib;ZipLib.lib;wiaguid.lib;PortableDeviceGUIDs.lib</AdditionalDependencies>
+      <OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+      <IgnoreSpecificDefaultLibraries>libcmtd.lib</IgnoreSpecificDefaultLibraries>
+      <LinkTimeCodeGeneration>
+      </LinkTimeCodeGeneration>
+      <BaseAddress>0x10000000</BaseAddress>
+      <RandomizedBaseAddress>false</RandomizedBaseAddress>
+      <ProgramDatabaseFile>
+      </ProgramDatabaseFile>
+    </Link>
+    <Midl>
+      <MkTypLibCompatible>false</MkTypLibCompatible>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </Midl>
+    <ResourceCompile>
+      <Culture>0x0409</Culture>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='KDW_Release_Leak|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <Optimization>Disabled</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>false</IntrinsicFunctions>
+      <PreprocessorDefinitions>WIN32;_WINDOWS;NDEBUG;_USRDLL;plist_STATIC;_AFXDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>..\libplist\include\;.\;.\CommonDataClasses\;..\libcnary\include\;.\ITDB\;.\ITDB\libgpod\;.\MediaDB\;..\glib-2.0\include\;..\glib-2.0\lib\include\;..\libzip\;.\ITDB\sha1\;.\ITDB\mp3\;..\taglib-1.8\;..\taglib-1.8\taglib\;..\taglib-1.8\taglib\mpeg;..\taglib-1.8\taglib\mpeg\id3v2;..\taglib-1.8\taglib\toolkit\;%(AdditionalIncludeDirectories);.\CommonFunctions;..\taglib-1.8\taglib\mp4;..\taglib-1.8\taglib\mod;..\taglib-1.8\taglib\wavpack;QuickTime\CIncludes;G:\Program Files (x86)\Visual Leak Detector\include</AdditionalIncludeDirectories>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <InlineFunctionExpansion>Default</InlineFunctionExpansion>
+      <MinimalRebuild>false</MinimalRebuild>
+      <StringPooling>true</StringPooling>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableCOMDATFolding>
+      </EnableCOMDATFolding>
+      <OptimizeReferences>
+      </OptimizeReferences>
+      <ModuleDefinitionFile>.\KDeviceWrapper.def</ModuleDefinitionFile>
+      <AdditionalLibraryDirectories>G:\Program Files (x86)\Visual Leak Detector\bin\Win32;..\vendors\gnutls\lib;..\vendors\libgcc\lib;..\vendors\zlib\lib;..\vendors\openssl\lib;..\vendors\libxml2\lib;..\vendors\iconv\lib;..\glib-2.0\lib\;.\lib\;..\taglib-1.8\lib\;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>libplist_2005.lib;libcnary_2005.lib;libxml2.lib;gdiplus.lib;glib-2.0.lib;gmodule-2.0.lib;gio-2.0.lib;gobject-2.0.lib;gthread-2.0.lib;ZipLib.lib;sqlite3.lib;version.lib;</AdditionalDependencies>
+      <OutputFile>..\Bin\$(TargetName)$(TargetExt)</OutputFile>
+      <IgnoreSpecificDefaultLibraries>libcmtd.lib</IgnoreSpecificDefaultLibraries>
+      <LinkTimeCodeGeneration>
+      </LinkTimeCodeGeneration>
+      <BaseAddress>0x10000000</BaseAddress>
+      <RandomizedBaseAddress>false</RandomizedBaseAddress>
+    </Link>
+    <Midl>
+      <MkTypLibCompatible>false</MkTypLibCompatible>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </Midl>
+    <ResourceCompile>
+      <Culture>0x0409</Culture>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='ReleaseLeak|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <Optimization>Disabled</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>false</IntrinsicFunctions>
+      <PreprocessorDefinitions>WIN32;_WINDOWS;NDEBUG;_USRDLL;plist_STATIC;_AFXDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>..\libplist\include\;.\;.\CommonDataClasses\;..\libcnary\include\;.\ITDB\;.\ITDB\libgpod\;.\MediaDB\;..\glib-2.0\include\;..\glib-2.0\lib\include\;..\libzip\;.\ITDB\sha1\;.\ITDB\mp3\;..\taglib-1.8\;..\taglib-1.8\taglib\;..\taglib-1.8\taglib\mpeg;..\taglib-1.8\taglib\mpeg\id3v2;..\taglib-1.8\taglib\toolkit\;%(AdditionalIncludeDirectories);.\CommonFunctions;..\taglib-1.8\taglib\mp4;..\taglib-1.8\taglib\mod;..\taglib-1.8\taglib\wavpack;QuickTime\CIncludes</AdditionalIncludeDirectories>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <InlineFunctionExpansion>Default</InlineFunctionExpansion>
+      <MinimalRebuild>false</MinimalRebuild>
+      <StringPooling>true</StringPooling>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableCOMDATFolding>
+      </EnableCOMDATFolding>
+      <OptimizeReferences>
+      </OptimizeReferences>
+      <ModuleDefinitionFile>.\KDeviceWrapper.def</ModuleDefinitionFile>
+      <AdditionalLibraryDirectories>..\vendors\gnutls\lib;..\vendors\libgcc\lib;..\vendors\zlib\lib;..\vendors\openssl\lib;..\vendors\libxml2\lib;..\vendors\iconv\lib;..\glib-2.0\lib\;.\lib\;..\taglib-1.8\lib\;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>libplist_2005.lib;libcnary_2005.lib;libxml2.lib;gdiplus.lib;glib-2.0.lib;gmodule-2.0.lib;gio-2.0.lib;gobject-2.0.lib;gthread-2.0.lib;ZipLib.lib;sqlite3.lib;version.lib;</AdditionalDependencies>
+      <OutputFile>..\Bin\$(TargetName)$(TargetExt)</OutputFile>
+      <IgnoreSpecificDefaultLibraries>libcmtd.lib</IgnoreSpecificDefaultLibraries>
+      <LinkTimeCodeGeneration>
+      </LinkTimeCodeGeneration>
+      <BaseAddress>0x10000000</BaseAddress>
+      <RandomizedBaseAddress>false</RandomizedBaseAddress>
+    </Link>
+    <Midl>
+      <MkTypLibCompatible>false</MkTypLibCompatible>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </Midl>
+    <ResourceCompile>
+      <Culture>0x0409</Culture>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>WIN32;_WINDOWS;NDEBUG;_USRDLL;;plist_STATIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>..\libplist\include\;.\;.\CommonDataClasses\;..\libcnary\include\;C:\Program Files %28x86%29\Visual Leak Detector\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <ModuleDefinitionFile>.\KDeviceWrapper.def</ModuleDefinitionFile>
+      <AdditionalLibraryDirectories>C:\Program Files %28x86%29\Visual Leak Detector\bin\Win64;C:\Program Files %28x86%29\Visual Leak Detector\lib\Win64;..\vendors\gnutls\lib;..\vendors\libgcc\lib;..\vendors\zlib\lib;..\vendors\openssl\lib;..\vendors\libxml2\lib;..\vendors\iconv\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>..\Bin\libplist_2005.lib;..\Bin\libcnary_2005.lib;libxml2.lib;vld.lib</AdditionalDependencies>
+      <OutputFile>..\Bin\$(TargetName)$(TargetExt)</OutputFile>
+      <TargetMachine>MachineX86</TargetMachine>
+    </Link>
+    <Midl>
+      <MkTypLibCompatible>false</MkTypLibCompatible>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </Midl>
+    <ResourceCompile>
+      <Culture>0x0409</Culture>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='KDW_Release_Leak|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>WIN32;_WINDOWS;NDEBUG;_USRDLL;;plist_STATIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>..\libplist\include\;.\;.\CommonDataClasses\;..\libcnary\include\;C:\Program Files %28x86%29\Visual Leak Detector\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <ModuleDefinitionFile>.\KDeviceWrapper.def</ModuleDefinitionFile>
+      <AdditionalLibraryDirectories>C:\Program Files %28x86%29\Visual Leak Detector\bin\Win64;C:\Program Files %28x86%29\Visual Leak Detector\lib\Win64;..\vendors\gnutls\lib;..\vendors\libgcc\lib;..\vendors\zlib\lib;..\vendors\openssl\lib;..\vendors\libxml2\lib;..\vendors\iconv\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>..\Bin\libplist_2005.lib;..\Bin\libcnary_2005.lib;libxml2.lib;vld.lib</AdditionalDependencies>
+      <OutputFile>..\Bin\$(TargetName)$(TargetExt)</OutputFile>
+      <TargetMachine>MachineX86</TargetMachine>
+    </Link>
+    <Midl>
+      <MkTypLibCompatible>false</MkTypLibCompatible>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </Midl>
+    <ResourceCompile>
+      <Culture>0x0409</Culture>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='ReleaseLeak|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>WIN32;_WINDOWS;NDEBUG;_USRDLL;;plist_STATIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>..\libplist\include\;.\;.\CommonDataClasses\;..\libcnary\include\;C:\Program Files %28x86%29\Visual Leak Detector\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <ModuleDefinitionFile>.\KDeviceWrapper.def</ModuleDefinitionFile>
+      <AdditionalLibraryDirectories>C:\Program Files %28x86%29\Visual Leak Detector\bin\Win64;C:\Program Files %28x86%29\Visual Leak Detector\lib\Win64;..\vendors\gnutls\lib;..\vendors\libgcc\lib;..\vendors\zlib\lib;..\vendors\openssl\lib;..\vendors\libxml2\lib;..\vendors\iconv\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>..\Bin\libplist_2005.lib;..\Bin\libcnary_2005.lib;libxml2.lib;vld.lib</AdditionalDependencies>
+      <OutputFile>..\Bin\$(TargetName)$(TargetExt)</OutputFile>
+      <TargetMachine>MachineX86</TargetMachine>
+    </Link>
+    <Midl>
+      <MkTypLibCompatible>false</MkTypLibCompatible>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </Midl>
+    <ResourceCompile>
+      <Culture>0x0409</Culture>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <None Include="ITDB\libgpod\Makefile.am" />
+    <None Include="ITDB\libgpod\Makefile.in" />
+    <None Include="KDeviceWrapper.def" />
+    <None Include="ReadMe.txt" />
+    <None Include="res\IToolsCode.bin" />
+    <None Include="res\IToolsData.bin" />
+    <None Include="res\KDeviceWrapper.rc2" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="BackupManager.cpp" />
+    <ClCompile Include="CommonData.cpp" />
+    <ClCompile Include="CommonDataClasses\AppData.cpp" />
+    <ClCompile Include="CommonDataClasses\BaseClasses.cpp" />
+    <ClCompile Include="CommonDataClasses\CalendarData.cpp" />
+    <ClCompile Include="CommonDataClasses\CallHistoryData.cpp" />
+    <ClCompile Include="CommonDataClasses\CameraData.cpp" />
+    <ClCompile Include="CommonDataClasses\ContactsData.cpp" />
+    <ClCompile Include="CommonDataClasses\DeviceData.cpp" />
+    <ClCompile Include="CommonDataClasses\MusicData.cpp" />
+    <ClCompile Include="CommonDataClasses\NotesData.cpp" />
+    <ClCompile Include="CommonDataClasses\PhotoData.cpp" />
+    <ClCompile Include="CommonDataClasses\PlayListData.cpp" />
+    <ClCompile Include="CommonDataClasses\SMSData.cpp" />
+    <ClCompile Include="CommonDataClasses\VideoData.cpp" />
+    <ClCompile Include="CommonDataClasses\VoiceMemoData.cpp" />
+    <ClCompile Include="CommonFunctions.cpp" />
+    <ClCompile Include="CommonFunctions\common_func.cpp" />
+    <ClCompile Include="DllsWrapper.cpp" />
+    <ClCompile Include="ErrCodeTable.cpp" />
+    <ClCompile Include="ITDB\itdb_mgr.cpp" />
+    <ClCompile Include="ITDB\libgpod\db-artwork-debug.cpp" />
+    <ClCompile Include="ITDB\libgpod\db-artwork-parser.cpp" />
+    <ClCompile Include="ITDB\libgpod\db-artwork-writer.cpp" />
+    <ClCompile Include="ITDB\libgpod\db-image-parser.cpp" />
+    <ClCompile Include="ITDB\libgpod\db-parse-context.cpp" />
+    <ClCompile Include="ITDB\libgpod\itdb_album.cpp" />
+    <ClCompile Include="ITDB\libgpod\itdb_artist.cpp" />
+    <ClCompile Include="ITDB\libgpod\itdb_artwork.cpp" />
+    <ClCompile Include="ITDB\libgpod\itdb_chapterdata.cpp" />
+    <ClCompile Include="ITDB\libgpod\itdb_device.cpp" />
+    <ClCompile Include="ITDB\libgpod\itdb_hash58.cpp" />
+    <ClCompile Include="ITDB\libgpod\itdb_hash72.cpp" />
+    <ClCompile Include="ITDB\libgpod\itdb_hashAB.cpp" />
+    <ClCompile Include="ITDB\libgpod\itdb_iphone.cpp" />
+    <ClCompile Include="ITDB\libgpod\itdb_itunesdb.cpp" />
+    <ClCompile Include="ITDB\libgpod\itdb_photoalbum.cpp" />
+    <ClCompile Include="ITDB\libgpod\itdb_playlist.cpp" />
+    <ClCompile Include="ITDB\libgpod\itdb_plist.cpp" />
+    <ClCompile Include="ITDB\libgpod\itdb_sqlite.cpp" />
+    <ClCompile Include="ITDB\libgpod\itdb_sysinfo_extended_parser.cpp" />
+    <ClCompile Include="ITDB\libgpod\itdb_thumb.cpp" />
+    <ClCompile Include="ITDB\libgpod\itdb_track.cpp" />
+    <ClCompile Include="ITDB\libgpod\itdb_tzinfo.cpp" />
+    <ClCompile Include="ITDB\libgpod\itdb_zlib.cpp" />
+    <ClCompile Include="ITDB\libgpod\ithumb-writer.cpp" />
+    <ClCompile Include="ITDB\libgpod\pixmaps.cpp" />
+    <ClCompile Include="ITDB\libgpod\rijndael.cpp" />
+    <ClCompile Include="ITDB\sha1\sha1.cpp">
+      <CompileAs Condition="'$(Configuration)|$(Platform)'=='DEV_TEST_64|Win32'">CompileAsCpp</CompileAs>
+    </ClCompile>
+    <ClCompile Include="IToolsBinaryManager.cpp" />
+    <ClCompile Include="MediaDB\MediaDBMgr.cpp" />
+    <ClCompile Include="MediaInfo\MediaInfo.cpp" />
+    <ClCompile Include="MobileDeviceWrapper.cpp" />
+    <ClCompile Include="OLInterface.cpp" />
+    <ClCompile Include="RestoreManager.cpp" />
+    <ClCompile Include="stdafx.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='DEV_TEST_64|Win32'">Create</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='DEV_TEST_32|Win32'">Create</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='DEV_TEST_64|x64'">Create</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='DEV_TEST_32|x64'">Create</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Create</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='KDW_Release_Leak|Win32'">Create</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='ReleaseLeak|Win32'">Create</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='KDW_Release_Leak|x64'">Create</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='ReleaseLeak|x64'">Create</PrecompiledHeader>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="BackupManager.h" />
+    <ClInclude Include="Bk_Rs_Def.h" />
+    <ClInclude Include="CommonData.h" />
+    <ClInclude Include="CommonDataClasses\AppData.h" />
+    <ClInclude Include="CommonDataClasses\BaseClasses.h" />
+    <ClInclude Include="CommonDataClasses\CalendarData.h" />
+    <ClInclude Include="CommonDataClasses\CallHistoryData.h" />
+    <ClInclude Include="CommonDataClasses\CameraData.h" />
+    <ClInclude Include="CommonDataClasses\CommonDataClassList.h" />
+    <ClInclude Include="CommonDataClasses\ContactsData.h" />
+    <ClInclude Include="CommonDataClasses\DeviceData.h" />
+    <ClInclude Include="CommonDataClasses\MusicData.h" />
+    <ClInclude Include="CommonDataClasses\NotesData.h" />
+    <ClInclude Include="CommonDataClasses\PhotoData.h" />
+    <ClInclude Include="CommonDataClasses\PlayListData.h" />
+    <ClInclude Include="CommonDataClasses\SMSData.h" />
+    <ClInclude Include="CommonDataClasses\VideoData.h" />
+    <ClInclude Include="CommonDataClasses\VoiceMemoData.h" />
+    <ClInclude Include="CommonFunctions.h" />
+    <ClInclude Include="CommonFunctions\common_func.h" />
+    <ClInclude Include="DllsWrapper.h" />
+    <ClInclude Include="ErrCodeTable.h" />
+    <ClInclude Include="ITDB\itdb_mgr.h" />
+    <ClInclude Include="ITDB\libgpod\db-artwork-debug.h" />
+    <ClInclude Include="ITDB\libgpod\db-artwork-parser.h" />
+    <ClInclude Include="ITDB\libgpod\db-image-parser.h" />
+    <ClInclude Include="ITDB\libgpod\db-itunes-parser.h" />
+    <ClInclude Include="ITDB\libgpod\db-parse-context.h" />
+    <ClInclude Include="ITDB\libgpod\itdb.h" />
+    <ClInclude Include="ITDB\libgpod\itdb_device.h" />
+    <ClInclude Include="ITDB\libgpod\itdb_endianness.h" />
+    <ClInclude Include="ITDB\libgpod\itdb_plist.h" />
+    <ClInclude Include="ITDB\libgpod\itdb_private.h" />
+    <ClInclude Include="ITDB\libgpod\itdb_sqlite_queries.h" />
+    <ClInclude Include="ITDB\libgpod\itdb_sysinfo_extended_parser.h" />
+    <ClInclude Include="ITDB\libgpod\itdb_thumb.h" />
+    <ClInclude Include="ITDB\libgpod\itdb_tzinfo_data.h" />
+    <ClInclude Include="ITDB\libgpod\itdb_zlib.h" />
+    <ClInclude Include="ITDB\libgpod\pixmaps.h" />
+    <ClInclude Include="ITDB\libgpod\rijndael.h" />
+    <ClInclude Include="ITDB\libgpod\sqlite3.h" />
+    <ClInclude Include="ITDB\sha1\config.h" />
+    <ClInclude Include="ITDB\sha1\sha1.h" />
+    <ClInclude Include="LoadToDevice\LoadToDevice.h" />
+    <ClInclude Include="MediaDB\MediaDBMgr.h" />
+    <ClInclude Include="MediaDB\tbl_data_types.h" />
+    <ClInclude Include="MediaInfo\MediaInfo.h" />
+    <ClInclude Include="MobileDeviceWrapper.h" />
+    <ClInclude Include="pys.h" />
+    <ClInclude Include="Resource.h" />
+    <ClInclude Include="RestoreManager.h" />
+    <ClInclude Include="root.h" />
+    <ClInclude Include="stdafx.h" />
+    <ClInclude Include="targetver.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="KDeviceWrapper.rc" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

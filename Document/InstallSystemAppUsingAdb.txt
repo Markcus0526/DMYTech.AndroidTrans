@@ -1,0 +1,9 @@
+
+adb shell
+su
+# mount -o remount,rw -t yaffs2 /dev/block/mtdblock3 /system
+# cat /sdcard/DeviceTester.apk > /system/app/DeviceTester.apk
+# chmod 644 /system/app/DeviceTester.apk
+# mount -o remount,ro -t yaffs2 /dev/block/mtdblock3 /system
+# exit  
+$ exit 

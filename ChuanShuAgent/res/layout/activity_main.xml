@@ -1,0 +1,24 @@
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/mainview"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity" >
+
+    <ImageView
+        android:id="@+id/imgConnectState"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="42dp"
+        android:background="@drawable/connect" />
+    <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="100dp"
+            android:id="@+id/lblDeviceNum" android:layout_centerHorizontal="true"
+            android:textColor="#000000" android:textSize="64sp"
+            android:gravity="center" android:layout_below="@+id/imgConnectState" android:layout_marginTop="100dp"
+            android:singleLine="true"/>
+
+</RelativeLayout>

@@ -1,0 +1,419 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{03AE7D54-3FFA-486E-89C9-73346E743EB2}</ProjectGuid>
+    <RootNamespace>MobileTools</RootNamespace>
+    <Keyword>MFCProj</Keyword>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <CharacterSet>Unicode</CharacterSet>
+    <UseOfMfc>Dynamic</UseOfMfc>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+    <UseOfMfc>Static</UseOfMfc>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <LinkIncremental>true</LinkIncremental>
+    <IncludePath>$(SolutionDir)\MobileTools\3rdparty\netLink\include;$(SolutionDir)\KDeviceWrapper\libplist\include;$(SolutionDir)\KDeviceWrapper\vendors\iconv\include;$(SolutionDir)\KDeviceWrapper\vendors\libxml2\include;$(SolutionDir)\KDeviceWrapper;$(SolutionDir)\KDeviceWrapper\MediaDB;$(SolutionDir)\KDeviceWrapper\CommonDataClasses;$(SolutionDir)\KDeviceWrapper\ITDB;$(SolutionDir)\KDeviceWrapper\ITDB\libgpod;$(SolutionDir)\KDeviceWrapper\glib-2.0\include;$(SolutionDir)\KDeviceWrapper\glib-2.0\lib\include;$(IncludePath)</IncludePath>
+    <LibraryPath>$(SolutionDir)\KDeviceWrapper\vendors\iconv\lib;$(SolutionDir)\KDeviceWrapper\vendors\libxml2\lib;$(OutDir);$(LibraryPath)</LibraryPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <LinkIncremental>false</LinkIncremental>
+    <IncludePath>$(SolutionDir)\MobileTools\3rdparty\netLink\include;$(SolutionDir)\KDeviceWrapper\libplist\include;$(SolutionDir)\KDeviceWrapper\vendors\iconv\include;$(SolutionDir)\KDeviceWrapper\vendors\libxml2\include;$(SolutionDir)\KDeviceWrapper;$(SolutionDir)\KDeviceWrapper\MediaDB;$(SolutionDir)\KDeviceWrapper\CommonDataClasses;$(SolutionDir)\KDeviceWrapper\ITDB;$(SolutionDir)\KDeviceWrapper\ITDB\libgpod;$(SolutionDir)\KDeviceWrapper\glib-2.0\include;$(SolutionDir)\KDeviceWrapper\glib-2.0\lib\include;$(IncludePath)</IncludePath>
+    <LibraryPath>$(SolutionDir)\KDeviceWrapper\vendors\iconv\lib;$(SolutionDir)\KDeviceWrapper\vendors\libxml2\lib;$(OutDir);$(LibraryPath)</LibraryPath>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>WIN32;_WINDOWS;_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <AdditionalIncludeDirectories>.\;.\BackupPackageManager;.\Controls;.\DeviceManager;.\DeviceManager\Android;.\DeviceManager\Android\Packets;.\DeviceManager\iOS;.\DeviceManager\Tasks;.\Dialogs;.\Gubbins;.\MainPages;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>psapi.lib;iphlpapi.lib;KDeviceWrapper.lib;iconv.lib;libxmlS.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <Midl>
+      <MkTypLibCompatible>false</MkTypLibCompatible>
+      <ValidateAllParameters>true</ValidateAllParameters>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </Midl>
+    <ResourceCompile>
+      <Culture>0x0804</Culture>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>WIN32;_WINDOWS;NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <AdditionalDependencies>psapi.lib;iphlpapi.lib;KDeviceWrapper.lib;iconv.lib;libxmlS.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
+    </Link>
+    <Midl>
+      <MkTypLibCompatible>false</MkTypLibCompatible>
+      <ValidateAllParameters>true</ValidateAllParameters>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </Midl>
+    <ResourceCompile>
+      <Culture>0x0804</Culture>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <None Include="ClassDiagram1.cd" />
+    <None Include="res\backAbout.png" />
+    <None Include="res\backBackupMask.png" />
+    <None Include="res\backCbo.png" />
+    <None Include="res\backComplete.png" />
+    <None Include="res\backConfirm.png" />
+    <None Include="res\backEraseNotice.png" />
+    <None Include="res\backErasePage.png" />
+    <None Include="res\backEraseProcess.png" />
+    <None Include="res\backEraseScan.png" />
+    <None Include="res\backFactoryReset.png" />
+    <None Include="res\backMain.bmp" />
+    <None Include="res\backMain.png" />
+    <None Include="res\backMainBound.png" />
+    <None Include="res\backMainMask1.png" />
+    <None Include="res\backMsg.png" />
+    <None Include="res\backOffline.png" />
+    <None Include="res\backPhoneCopy.png" />
+    <None Include="res\backProgress.PNG" />
+    <None Include="res\backUSBDebug.png" />
+    <None Include="res\btnAndroidDebug.png" />
+    <None Include="res\btnAndroidDebug1.png" />
+    <None Include="res\btnBack.png" />
+    <None Include="res\btnBackupPhone.png" />
+    <None Include="res\btnBackupPhone2.png" />
+    <None Include="res\btnBuy.png" />
+    <None Include="res\btnCancel.png" />
+    <None Include="res\btnCancel1.png" />
+    <None Include="res\btnClose.png" />
+    <None Include="res\btnConfirm.png" />
+    <None Include="res\btnContinue.png" />
+    <None Include="res\btnCopyStart.png" />
+    <None Include="res\btnCopyStart2.png" />
+    <None Include="res\btnErasePhone.png" />
+    <None Include="res\btnErasePhone2.png" />
+    <None Include="res\btnEraseStart.PNG" />
+    <None Include="res\btnFlip.png" />
+    <None Include="res\btnFlip2.png" />
+    <None Include="res\btnLearnMore.png" />
+    <None Include="res\btnMenu.png" />
+    <None Include="res\btnMin.png" />
+    <None Include="res\btnNotNow.png" />
+    <None Include="res\btnPhoneToPhone.png" />
+    <None Include="res\btnPhoneToPhone2.png" />
+    <None Include="res\btnPurchase.png" />
+    <None Include="res\btnRegister.png" />
+    <None Include="res\btnRestorePhone.png" />
+    <None Include="res\btnRestorePhone2.png" />
+    <None Include="res\btnStart.png" />
+    <None Include="res\cboFocus.BMP" />
+    <None Include="res\cboMask.BMP" />
+    <None Include="res\cboNormal.BMP" />
+    <None Include="res\chkCheck.PNG" />
+    <None Include="res\chkChecked.png" />
+    <None Include="res\chkDisabled.png" />
+    <None Include="res\chkImg\chkApps.png" />
+    <None Include="res\chkImg\chkApps1.png" />
+    <None Include="res\chkImg\chkCallLogs.png" />
+    <None Include="res\chkImg\chkCallLogs1.png" />
+    <None Include="res\chkImg\chkContact.png" />
+    <None Include="res\chkImg\chkContact1.png" />
+    <None Include="res\chkImg\chkMsgs.png" />
+    <None Include="res\chkImg\chkMsgs1.png" />
+    <None Include="res\chkImg\chkMusics.png" />
+    <None Include="res\chkImg\chkMusics1.png" />
+    <None Include="res\chkImg\chkPhotos.png" />
+    <None Include="res\chkImg\chkPhotos1.png" />
+    <None Include="res\chkImg\chkVideos.png" />
+    <None Include="res\chkImg\chkVideos1.png" />
+    <None Include="res\chkNormal.png" />
+    <None Include="res\Icon.png" />
+    <None Include="res\imgAlert.png" />
+    <None Include="res\imgArrow.png" />
+    <None Include="res\imgArrow1.png" />
+    <None Include="res\imgConfirm.png" />
+    <None Include="res\imgConnected.png" />
+    <None Include="res\imgInformation.png" />
+    <None Include="res\imgOpenUSBDebug1.png" />
+    <None Include="res\imgOpenUSBDebug2.png" />
+    <None Include="res\imgOpenUSBDebug3.png" />
+    <None Include="res\imgOpenUSBDebug4.png" />
+    <None Include="res\imgQuestion.png" />
+    <None Include="res\Listcontrol\ColumnHeaderEnd.bmp" />
+    <None Include="res\Listcontrol\ColumnHeaderSpan.bmp" />
+    <None Include="res\Listcontrol\ColumnHeaderStart.bmp" />
+    <None Include="res\Listcontrol\control_list_check.bmp" />
+    <None Include="res\Listcontrol\HorizontalScrollBarLeftArrow.bmp" />
+    <None Include="res\Listcontrol\HorizontalScrollBarRightArrow.bmp" />
+    <None Include="res\Listcontrol\HorizontalScrollBarSpan.bmp" />
+    <None Include="res\Listcontrol\HorizontalScrollBarThumb.bmp" />
+    <None Include="res\Listcontrol\ListCtrl_Tile.bmp" />
+    <None Include="res\Listcontrol\VerticleScrollbarBottom.bmp" />
+    <None Include="res\Listcontrol\VerticleScrollBarDownArrow.bmp" />
+    <None Include="res\Listcontrol\VerticleScrollBarDownArrow_focus.bmp" />
+    <None Include="res\Listcontrol\VerticleScrollBarSpan.bmp" />
+    <None Include="res\Listcontrol\VerticleScrollBarThumb.bmp" />
+    <None Include="res\Listcontrol\VerticleScrollBarThumb_focus.bmp" />
+    <None Include="res\Listcontrol\VerticleScrollbarTop.bmp" />
+    <None Include="res\Listcontrol\VerticleScrollBarUpArrow.bmp" />
+    <None Include="res\Listcontrol\VerticleScrollBarUpArrow_focus.bmp" />
+    <None Include="res\MobileTools.ico" />
+    <None Include="res\MobileTools.rc2" />
+    <None Include="res\PhoneTemplate\android.png" />
+    <None Include="res\PhoneTemplate\blackberry.png" />
+    <None Include="res\PhoneTemplate\coolpad.png" />
+    <None Include="res\PhoneTemplate\google.png" />
+    <None Include="res\PhoneTemplate\htc.png" />
+    <None Include="res\PhoneTemplate\huawei.png" />
+    <None Include="res\PhoneTemplate\ipad.png" />
+    <None Include="res\PhoneTemplate\iphone.png" />
+    <None Include="res\PhoneTemplate\iphone4.png" />
+    <None Include="res\PhoneTemplate\iphone5.png" />
+    <None Include="res\PhoneTemplate\iphone6.png" />
+    <None Include="res\PhoneTemplate\ipod.png" />
+    <None Include="res\PhoneTemplate\lenovo.png" />
+    <None Include="res\PhoneTemplate\LG.png" />
+    <None Include="res\PhoneTemplate\meizu.png" />
+    <None Include="res\PhoneTemplate\Motorola.png" />
+    <None Include="res\PhoneTemplate\nokia.png" />
+    <None Include="res\PhoneTemplate\nophone.png" />
+    <None Include="res\PhoneTemplate\SamSung.png" />
+    <None Include="res\PhoneTemplate\sony.png" />
+    <None Include="res\PhoneTemplate\symbian.png" />
+    <None Include="res\PhoneTemplate\teclast.png" />
+    <None Include="res\PhoneTemplate\vodafone.png" />
+    <None Include="res\PhoneTemplate\xiaomi.png" />
+    <None Include="res\PhoneTemplate\zte.png" />
+    <None Include="res\png8.png" />
+    <None Include="res\Progress.avi" />
+    <None Include="res\progress.bmp" />
+    <None Include="res\progressbar.avi" />
+    <None Include="res\registerIcon.png" />
+    <None Include="res\TransferIcon.PNG" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="3rdparty\portable_endian.h" />
+    <ClInclude Include="3rdparty\Process.h" />
+    <ClInclude Include="BackupPackageManager\CiTunesBackupPackage.h" />
+    <ClInclude Include="BackupPackageManager\MyBackupPackage.h" />
+    <ClInclude Include="BackupPackageManager\MyBackupPackageBuilder.h" />
+    <ClInclude Include="BackupPackageManager\MyBackupPackageManager.h" />
+    <ClInclude Include="Controls\GdiPlusBitmap.h" />
+    <ClInclude Include="Controls\GdiPlusButton.h" />
+    <ClInclude Include="Controls\GdiplusH.h" />
+    <ClInclude Include="Controls\GdiPlusMemDC.h" />
+    <ClInclude Include="Controls\ImgDialogBase.h" />
+    <ClInclude Include="Controls\ProgressBar.h" />
+    <ClInclude Include="Controls\SkinHeaderCtrl.h" />
+    <ClInclude Include="Controls\SkinHorizontalScrollbar.h" />
+    <ClInclude Include="Controls\SkinListCtrl.h" />
+    <ClInclude Include="Controls\SkinVerticleScrollbar.h" />
+    <ClInclude Include="Controls\TransStatic.h" />
+    <ClInclude Include="Controls\Utility.h" />
+    <ClInclude Include="DeviceManager\Android\AdbPollThread.h" />
+    <ClInclude Include="DeviceManager\Android\ADBWrapper.h" />
+    <ClInclude Include="DeviceManager\Android\AgentSession.h" />
+    <ClInclude Include="DeviceManager\Android\AndroidDevice.h" />
+    <ClInclude Include="DeviceManager\Android\DriverInstallerWrapper.h" />
+    <ClInclude Include="DeviceManager\Android\Packets\Apps\AcntPacket.h" />
+    <ClInclude Include="DeviceManager\Android\Packets\Apps\AgdtPacket.h" />
+    <ClInclude Include="DeviceManager\Android\Packets\Apps\ApdtPacket.h" />
+    <ClInclude Include="DeviceManager\Android\Packets\CallLogs\LcntPacket.h" />
+    <ClInclude Include="DeviceManager\Android\Packets\CallLogs\LgdtPacket.h" />
+    <ClInclude Include="DeviceManager\Android\Packets\CallLogs\LpdtPacket.h" />
+    <ClInclude Include="DeviceManager\Android\Packets\Contacts\CcntPacket.h" />
+    <ClInclude Include="DeviceManager\Android\Packets\Contacts\CgdtPacket.h" />
+    <ClInclude Include="DeviceManager\Android\Packets\Contacts\CpdtPacket.h" />
+    <ClInclude Include="DeviceManager\Android\Packets\Musics\McntPacket.h" />
+    <ClInclude Include="DeviceManager\Android\Packets\Musics\MgdtPacket.h" />
+    <ClInclude Include="DeviceManager\Android\Packets\Musics\MpdtPacket.h" />
+    <ClInclude Include="DeviceManager\Android\Packets\PacketBase.h" />
+    <ClInclude Include="DeviceManager\Android\Packets\Photos\PcntPacket.h" />
+    <ClInclude Include="DeviceManager\Android\Packets\Photos\PgdtPacket.h" />
+    <ClInclude Include="DeviceManager\Android\Packets\Photos\PpdtPacket.h" />
+    <ClInclude Include="DeviceManager\Android\Packets\Preparation\ClrdPacket.h" />
+    <ClInclude Include="DeviceManager\Android\Packets\SMS\ScntPacket.h" />
+    <ClInclude Include="DeviceManager\Android\Packets\SMS\SgdtPacket.h" />
+    <ClInclude Include="DeviceManager\Android\Packets\SMS\SpdtPacket.h" />
+    <ClInclude Include="DeviceManager\Android\Packets\TransmissionControl\InitPacket.h" />
+    <ClInclude Include="DeviceManager\Android\Packets\TransmissionControl\WdogPacket.h" />
+    <ClInclude Include="DeviceManager\Android\Packets\Videos\VcntPacket.h" />
+    <ClInclude Include="DeviceManager\Android\Packets\Videos\VgdtPacket.h" />
+    <ClInclude Include="DeviceManager\Android\Packets\Videos\VpdtPacket.h" />
+    <ClInclude Include="DeviceManager\DeviceTempl.h" />
+    <ClInclude Include="DeviceManager\iOS\iOSDevice.h" />
+    <ClInclude Include="DeviceManager\iOS\iTunesPollThread.h" />
+    <ClInclude Include="DeviceManager\Tasks\BackupTask.h" />
+    <ClInclude Include="DeviceManager\Tasks\EraseTask.h" />
+    <ClInclude Include="DeviceManager\Tasks\GetCountsInfoTask.h" />
+    <ClInclude Include="DeviceManager\Tasks\RestoreTask.h" />
+    <ClInclude Include="Dialogs\AboutPage.h" />
+    <ClInclude Include="Dialogs\Alert.h" />
+    <ClInclude Include="Dialogs\ConfirmDlg.h" />
+    <ClInclude Include="Dialogs\CopyCompleteDlg.h" />
+    <ClInclude Include="Dialogs\EraseFactory.h" />
+    <ClInclude Include="Dialogs\EraseNotice.h" />
+    <ClInclude Include="Dialogs\EraseProcess.h" />
+    <ClInclude Include="Dialogs\EraseScan.h" />
+    <ClInclude Include="Dialogs\MessageDlg.h" />
+    <ClInclude Include="Dialogs\OfflineDlg.h" />
+    <ClInclude Include="Dialogs\ProgressDlg.h" />
+    <ClInclude Include="Dialogs\RegisterDlg.h" />
+    <ClInclude Include="Dialogs\USBDebugDlg.h" />
+    <ClInclude Include="Gubbins\PhoneImageManager.h" />
+    <ClInclude Include="MainPages\BackupPage.h" />
+    <ClInclude Include="MainPages\CopyPage.h" />
+    <ClInclude Include="MainPages\ErasePage.h" />
+    <ClInclude Include="MainPages\MobileToolsDlg.h" />
+    <ClInclude Include="MainPages\PageBase.h" />
+    <ClInclude Include="MainPages\RestorePage.h" />
+    <ClInclude Include="MainPages\StartPage.h" />
+    <ClInclude Include="Controls\xSkinButton.h" />
+    <ClInclude Include="Define.h" />
+    <ClInclude Include="Global.h" />
+    <ClInclude Include="MiscUtils.h" />
+    <ClInclude Include="MobileTools.h" />
+    <ClInclude Include="Resource.h" />
+    <ClInclude Include="stdafx.h" />
+    <ClInclude Include="targetver.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="3rdparty\Process.cpp" />
+    <ClCompile Include="BackupPackageManager\CiTunesBackupPackage.cpp" />
+    <ClCompile Include="BackupPackageManager\MyBackupPackage.cpp" />
+    <ClCompile Include="BackupPackageManager\MyBackupPackageBuilder.cpp" />
+    <ClCompile Include="BackupPackageManager\MyBackupPackageManager.cpp" />
+    <ClCompile Include="Controls\GdiPlusButton.cpp" />
+    <ClCompile Include="Controls\ImgDialogBase.cpp" />
+    <ClCompile Include="Controls\ProgressBar.cpp" />
+    <ClCompile Include="Controls\SkinHeaderCtrl.cpp" />
+    <ClCompile Include="Controls\SkinHorizontalScrollbar.cpp" />
+    <ClCompile Include="Controls\skinlistctrl.cpp" />
+    <ClCompile Include="Controls\SkinVerticleScrollbar.cpp" />
+    <ClCompile Include="Controls\TransStatic.cpp" />
+    <ClCompile Include="Controls\Utility.cpp" />
+    <ClCompile Include="DeviceManager\Android\AdbPollThread.cpp" />
+    <ClCompile Include="DeviceManager\Android\ADBWrapper.cpp" />
+    <ClCompile Include="DeviceManager\Android\AgentSession.cpp" />
+    <ClCompile Include="DeviceManager\Android\AndroidDevice.cpp" />
+    <ClCompile Include="DeviceManager\Android\DriverInstallerWrapper.cpp" />
+    <ClCompile Include="DeviceManager\Android\Packets\Apps\AcntPacket.cpp" />
+    <ClCompile Include="DeviceManager\Android\Packets\Apps\AgdtPacket.cpp" />
+    <ClCompile Include="DeviceManager\Android\Packets\Apps\ApdtPacket.cpp" />
+    <ClCompile Include="DeviceManager\Android\Packets\CallLogs\LcntPacket.cpp" />
+    <ClCompile Include="DeviceManager\Android\Packets\CallLogs\LgdtPacket.cpp" />
+    <ClCompile Include="DeviceManager\Android\Packets\CallLogs\LpdtPacket.cpp" />
+    <ClCompile Include="DeviceManager\Android\Packets\Contacts\CcntPacket.cpp" />
+    <ClCompile Include="DeviceManager\Android\Packets\Contacts\CgdtPacket.cpp" />
+    <ClCompile Include="DeviceManager\Android\Packets\Contacts\CpdtPacket.cpp" />
+    <ClCompile Include="DeviceManager\Android\Packets\Musics\McntPacket.cpp" />
+    <ClCompile Include="DeviceManager\Android\Packets\Musics\MgdtPacket.cpp" />
+    <ClCompile Include="DeviceManager\Android\Packets\Musics\MpdtPacket.cpp" />
+    <ClCompile Include="DeviceManager\Android\Packets\PacketBase.cpp" />
+    <ClCompile Include="DeviceManager\Android\Packets\Photos\PcntPacket.cpp" />
+    <ClCompile Include="DeviceManager\Android\Packets\Photos\PgdtPacket.cpp" />
+    <ClCompile Include="DeviceManager\Android\Packets\Photos\PpdtPacket.cpp" />
+    <ClCompile Include="DeviceManager\Android\Packets\Preparation\ClrdPacket.cpp" />
+    <ClCompile Include="DeviceManager\Android\Packets\SMS\ScntPacket.cpp" />
+    <ClCompile Include="DeviceManager\Android\Packets\SMS\SgdtPacket.cpp" />
+    <ClCompile Include="DeviceManager\Android\Packets\SMS\SpdtPacket.cpp" />
+    <ClCompile Include="DeviceManager\Android\Packets\TransmissionControl\InitPacket.cpp" />
+    <ClCompile Include="DeviceManager\Android\Packets\TransmissionControl\WdogPacket.cpp" />
+    <ClCompile Include="DeviceManager\Android\Packets\Videos\VcntPacket.cpp" />
+    <ClCompile Include="DeviceManager\Android\Packets\Videos\VgdtPacket.cpp" />
+    <ClCompile Include="DeviceManager\Android\Packets\Videos\VpdtPacket.cpp" />
+    <ClCompile Include="DeviceManager\DeviceTempl.cpp" />
+    <ClCompile Include="DeviceManager\iOS\iOSDevice.cpp" />
+    <ClCompile Include="DeviceManager\iOS\iTunesPollThread.cpp" />
+    <ClCompile Include="DeviceManager\Tasks\BackupTask.cpp" />
+    <ClCompile Include="DeviceManager\Tasks\EraseTask.cpp" />
+    <ClCompile Include="DeviceManager\Tasks\GetCountsInfoTask.cpp" />
+    <ClCompile Include="DeviceManager\Tasks\RestoreTask.cpp" />
+    <ClCompile Include="Dialogs\AboutPage.cpp" />
+    <ClCompile Include="Dialogs\Alert.cpp" />
+    <ClCompile Include="Dialogs\ConfirmDlg.cpp" />
+    <ClCompile Include="Dialogs\CopyCompleteDlg.cpp" />
+    <ClCompile Include="Dialogs\EraseFactory.cpp" />
+    <ClCompile Include="Dialogs\EraseNotice.cpp" />
+    <ClCompile Include="Dialogs\EraseProcess.cpp" />
+    <ClCompile Include="Dialogs\EraseScan.cpp" />
+    <ClCompile Include="Dialogs\MessageDlg.cpp" />
+    <ClCompile Include="Dialogs\OfflineDlg.cpp" />
+    <ClCompile Include="Dialogs\ProgressDlg.cpp" />
+    <ClCompile Include="Dialogs\RegisterDlg.cpp" />
+    <ClCompile Include="Dialogs\USBDebugDlg.cpp" />
+    <ClCompile Include="Gubbins\PhoneImageManager.cpp" />
+    <ClCompile Include="MainPages\BackupPage.cpp" />
+    <ClCompile Include="MainPages\CopyPage.cpp" />
+    <ClCompile Include="MainPages\ErasePage.cpp" />
+    <ClCompile Include="MainPages\MobileToolsDlg.cpp" />
+    <ClCompile Include="MainPages\PageBase.cpp" />
+    <ClCompile Include="MainPages\RestorePage.cpp" />
+    <ClCompile Include="MainPages\StartPage.cpp" />
+    <ClCompile Include="Controls\xSkinButton.cpp" />
+    <ClCompile Include="Global.cpp" />
+    <ClCompile Include="MiscUtils.cpp" />
+    <ClCompile Include="MobileTools.cpp" />
+    <ClCompile Include="stdafx.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Create</PrecompiledHeader>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="MobileTools.rc" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+  <ProjectExtensions>
+    <VisualStudio>
+      <UserProperties RESOURCE_FILE="MobileTools.rc" />
+    </VisualStudio>
+  </ProjectExtensions>
+</Project>
