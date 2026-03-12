@@ -1,45 +1,386 @@
-**Edit a file, create a new file, and clone from Bitbucket in under 2 minutes**
+# Mobile Transfer Application
 
-When you're done, you can delete the content in this README and update the file with details for others getting started with your repository.
+A comprehensive desktop application for transferring data between mobile devices (iOS and Android) and Windows PCs. The application enables backup, restore, and management of contacts, messages, photos, music, videos, apps, and more.
 
-*We recommend that you open this README in another tab as you perform the tasks below. You can [watch our video](https://youtu.be/0ocf7u76WSo) for a full demo of all the steps in this tutorial. Open the video in a new tab to avoid leaving Bitbucket.*
+## Table of Contents
 
----
-
-## Edit a file
-
-You’ll start by editing this README file to learn how to edit a file in Bitbucket.
-
-1. Click **Source** on the left side.
-2. Click the README.md link from the list of files.
-3. Click the **Edit** button.
-4. Delete the following text: *Delete this line to make a change to the README from Bitbucket.*
-5. After making your change, click **Commit** and then **Commit** again in the dialog. The commit page will open and you’ll see the change you just made.
-6. Go back to the **Source** page.
+- [Overview](#overview)
+- [Features](#features)
+- [Project Structure](#project-structure)
+- [Technology Stack](#technology-stack)
+- [Installation](#installation)
+- [Usage Guide](#usage-guide)
+- [Building from Source](#building-from-source)
+- [Architecture](#architecture)
+- [Supported Data Types](#supported-data-types)
+- [License](#license)
 
 ---
 
-## Create a file
+## Overview
 
-Next, you’ll add a new file to this repository.
+Mobile Transfer Application is a powerful tool designed to facilitate seamless data transfer between mobile devices and Windows computers. The application consists of two main components:
 
-1. Click the **New file** button at the top of the **Source** page.
-2. Give the file a filename of **contributors.txt**.
-3. Enter your name in the empty file space.
-4. Click **Commit** and then **Commit** again in the dialog.
-5. Go back to the **Source** page.
+1. **MobileTools (PC Application)** - A Windows desktop application written in C++/MFC
+2. **ChuanShuAgent (Android Agent)** - An Android application that runs on mobile devices
 
-Before you move on, go ahead and explore the repository. You've already seen the **Source** page, but check out the **Commits**, **Branches**, and **Settings** pages.
+The PC application communicates with the Android agent via TCP sockets to perform various data transfer operations including backup, restore, and synchronization of mobile data.
 
 ---
 
-## Clone a repository
+## Features
 
-Use these steps to clone from SourceTree, our client for using the repository command-line free. Cloning allows you to work on your files locally. If you don't yet have SourceTree, [download and install first](https://www.sourcetreeapp.com/). If you prefer to clone from the command line, see [Clone a repository](https://confluence.atlassian.com/x/4whODQ).
+### Core Features
 
-1. You’ll see the clone button under the **Source** heading. Click that button.
-2. Now click **Check out in SourceTree**. You may need to create a SourceTree account or log in.
-3. When you see the **Clone New** dialog in SourceTree, update the destination path and name if you’d like to and then click **Clone**.
-4. Open the directory you just created to see your repository’s files.
+- **Device Connection**
+  - Automatic device detection via ADB (Android Debug Bridge)
+  - Support for both iOS and Android devices
+  - USB and wireless connection support
+  - Device information display (model, serial number, firmware version, etc.)
 
-Now that you're more familiar with your Bitbucket repository, go ahead and add a new file locally. You can [push your change back to Bitbucket with SourceTree](https://confluence.atlassian.com/x/iqyBMg), or you can [add, commit,](https://confluence.atlassian.com/x/8QhODQ) and [push from the command line](https://confluence.atlassian.com/x/NQ0zDQ).
+- **Data Backup**
+  - Contacts backup
+  - SMS/Messages backup
+  - Notes backup
+  - Calendar events backup
+  - Call history backup
+  - Music library backup
+  - Video library backup
+  - Photo library backup
+  - Application backup
+  - Voice memo backup
+  - Camera roll backup
+
+- **Data Restore**
+  - Restore all backed up data to device
+  - Selective restore by data type
+  - Import from iTunes backup format
+
+- **Media Management**
+  - Transfer music from PC to device
+  - Transfer videos from PC to device
+  - Transfer photos from PC to device
+  - Playlist management
+  - Album artwork support
+
+- **Application Management**
+  - Install applications (APK for Android, IPA for iOS)
+  - Uninstall applications
+  - Export applications from device
+  - View installed app list
+
+- **File Operations**
+  - Browse device file system
+  - Copy files between PC and device
+  - Create and delete directories
+  - File compression and extraction
+
+---
+
+## Project Structure
+
+```
+dmy-mobile-transfer-app/
+├── ChuanShuAgent/          # Android Agent Application
+│   ├── src/
+│   │   └── com/
+│   │       ├── damy/
+│   │       │   ├── android/
+│   │       │   │   └── chuanshuagent/    # Main agent package
+│   │       │   │       ├── common/       # Common utilities
+│   │       │   │       ├── datamanager/  # Data management
+│   │       │   │       ├── net/          # Network communication
+│   │       │   │       ├── sysiface/     # System interfaces
+│   │       │   │       └── ui/           # User interface
+│   │       │   └── Utils/                # Utility classes
+│   │       └── funambol/                 # Third-party libraries
+│   ├── res/                   # Android resources
+│   │   ├── drawable-*/        # Drawable resources
+│   │   ├── layout/            # Layout files
+│   │   ├── menu/              # Menu resources
+│   │   ├── raw/               # Raw resources
+│   │   └── values/            # Values (strings, styles)
+│   └── AndroidManifest.xml    # Android manifest
+│
+├── MobileTools/             # PC Application (C++/MFC)
+│   ├── MobileTools.sln       # Visual Studio solution
+│   ├── ADBWrapper/           # ADB wrapper module
+│   │   ├── ADBWrapper.cpp
+│   │   ├── ADBWrapper.h
+│   │   └── adb_api/          # ADB API files
+│   ├── DriverInstaller/      # Driver installer module
+│   ├── KDeviceWrapper/       # Device wrapper core module
+│   │   ├── MobileDeviceWrapper.cpp   # Main device wrapper
+│   │   ├── BackupManager.cpp         # Backup management
+│   │   ├── RestoreManager.cpp        # Restore management
+│   │   ├── CommonData.cpp            # Common data structures
+│   │   ├── CommonFunctions.cpp       # Utility functions
+│   │   ├── sqliteDB/                 # SQLite database support
+│   │   ├── libplist/                 # Property list library
+│   │   ├── libzip/                   # ZIP compression library
+│   │   └── libcnary/                 # CNary library
+│   ├── ExternalDlls/         # External DLL dependencies
+│   └── Debug/                # Debug build output
+│
+└── Installer/              # Windows Installer Project
+    ├── Installer.aip       # Advanced Installer project file
+    └── Files/              # Installation files
+        ├── MobileTools.exe
+        ├── ChuanShuAgent.apk
+        ├── ADBWrapper.dll
+        ├── KDeviceWrapper.dll
+        └── [other DLLs]
+
+```
+
+---
+
+## Technology Stack
+
+### PC Application (MobileTools)
+
+| Component | Technology |
+|-----------|------------|
+| Language | C++ |
+| Framework | MFC (Microsoft Foundation Classes) |
+| Database | SQLite |
+| Compression | zlib, libzip |
+| Property List | libplist |
+| Device Communication | iTunes MobileDevice.framework, ADB |
+| Graphics | GDI+ |
+| Build Tool | Visual Studio |
+| Installer | Advanced Installer |
+
+### Android Agent (ChuanShuAgent)
+
+| Component | Technology |
+|-----------|------------|
+| Language | Java |
+| Min SDK | Android API 11 (Honeycomb) |
+| Target SDK | Android API 14+ |
+| UI Framework | Android SDK |
+| Networking | Java Socket (TCP) |
+| Data Format | vCard (contacts) |
+
+### Dependencies
+
+#### PC Dependencies
+- ADB (Android Debug Bridge)
+- iTunes Mobile Device Support
+- Microsoft Visual C++ 2010 Runtime
+- GDI+ Libraries
+
+#### Android Dependencies
+- Android OS 3.0+
+- No external dependencies (uses Android SDK only)
+
+---
+
+## Installation
+
+### Pre-built Installer
+
+1. Download `MobileSetup.exe` from the `Installer/Result/` directory
+2. Run the installer
+3. Follow the installation wizard
+4. The installer will install:
+   - MobileTools.exe (main application)
+   - ChuanShuAgent.apk (Android agent)
+   - Required DLLs
+   - Device drivers
+
+### System Requirements
+
+| Requirement | Specification |
+|-------------|---------------|
+| OS | Windows XP/Vista/7/8/10 |
+| RAM | 2 GB minimum |
+| Disk Space | 500 MB minimum |
+| Connection | USB 2.0 or higher |
+
+---
+
+## Usage Guide
+
+### Getting Started
+
+1. **Install the Application**
+   - Run the installer and follow the prompts
+   - Ensure device drivers are installed
+
+2. **Connect Your Device**
+   - Connect your mobile device via USB
+   - Enable USB debugging on Android devices
+   - For iOS devices, ensure iTunes is installed
+
+3. **Install the Android Agent** (for Android devices)
+   - The APK can be installed via the PC application
+   - Or manually install `ChuanShuAgent.apk` on the device
+
+### Basic Operations
+
+#### Connecting a Device
+
+1. Launch MobileTools.exe
+2. Connect your device via USB
+3. The application will automatically detect the device
+4. Device information will be displayed
+
+#### Backing Up Data
+
+1. Select the data types to backup from the menu
+2. Choose a backup location on your PC
+3. Click "Start Backup"
+4. Progress will be displayed in the status bar
+
+#### Restoring Data
+
+1. Select "Restore" from the menu
+2. Choose the backup file to restore
+3. Select data types to restore
+4. Click "Start Restore"
+
+#### Transferring Media
+
+1. Connect your device
+2. Navigate to the media type (Music/Video/Photos)
+3. Select files to transfer
+4. Use drag-and-drop or the transfer button
+
+---
+
+## Building from Source
+
+### Prerequisites
+
+- Visual Studio 2010 or later
+- Android SDK
+- Android NDK
+- Advanced Installer (for installer project)
+
+### Building the PC Application
+
+1. Open `MobileTools/MobileTools.sln` in Visual Studio
+2. Select the appropriate build configuration (Debug/Release)
+3. Build the solution (Ctrl+Shift+B)
+4. Output files will be in `MobileTools/Debug/` or `MobileTools/Release/`
+
+### Building the Android Agent
+
+1. Open Android Studio or Eclipse
+2. Import the `ChuanShuAgent/` project
+3. Build the project
+4. Output APK will be in `ChuanShuAgent/bin/`
+
+### Building the Installer
+
+1. Open `Installer/Installer.aip` in Advanced Installer
+2. Build the project
+3. Output installer will be in `Installer/Result/`
+
+---
+
+## Architecture
+
+### System Architecture
+
+```
+┌─────────────────────────────────────────────────────────┐
+│                    MobileTools (PC)                     │
+│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐   │
+│  │    UI Layer  │  │  Data Layer  │  │ Device Layer │   │
+│  │  (MFC/Win32) │  │   (SQLite)   │  │  (ADB/iTunes)│   │
+│  └──────────────┘  └──────────────┘  └──────────────┘   │
+└─────────────────────────────────────────────────────────┘
+           │                         │
+           │ TCP Socket              │ USB
+           │                         │
+    ┌──────▼──────┐          ┌───────▼────────┐
+    │ ChuanShu    │          │   iOS Device   │
+    │   Agent     │          │                │
+    │ (Android)   │          │                │
+    └─────────────┘          └────────────────┘
+```
+
+### Communication Protocol
+
+The PC application communicates with the Android agent using a custom TCP socket protocol:
+
+```
+┌─────────────────────────────────────────────────────────┐
+│  Packet Structure                                       │
+├──────────────┬──────────────┬───────────────────────────┤
+│ Packet Length│ Packet Type  │ Packet Data               │
+│  (4 Bytes)   │ (4 Bytes)    │ (Variable)                │
+└──────────────┴──────────────┴───────────────────────────┘
+```
+
+### Key Modules
+
+| Module | Description |
+|--------|-------------|
+| MobileDeviceWrapper | Core device communication interface |
+| BackupManager | Handles backup operations |
+| RestoreManager | Handles restore operations |
+| ADBWrapper | Android Debug Bridge wrapper |
+| DriverInstaller | Device driver installation |
+
+---
+
+## Supported Data Types
+
+| Data Type | Backup | Restore | Notes |
+|-----------|--------|---------|-------|
+| Contacts | ✓ | ✓ | vCard format |
+| SMS/Messages | ✓ | ✓ | Full message history |
+| Notes | ✓ | ✓ | Device notes |
+| Calendar | ✓ | ✓ | Events and reminders |
+| Call History | ✓ | ✓ | All call records |
+| Music | ✓ | ✓ | iTunes DB format |
+| Videos | ✓ | ✓ | Various formats |
+| Photos | ✓ | ✓ | Original quality |
+| Apps | ✓ | ✓ | APK/IPA packages |
+| Voice Memos | ✓ | ✓ | Audio files |
+| Camera Roll | ✓ | ✓ | Camera captures |
+
+---
+
+## License
+
+This project is provided for educational and development purposes. 
+
+---
+
+## Contact
+
+For issues and support, please refer to the project documentation or contact the development team.
+
+---
+
+## Appendix
+
+### Device Property Keys
+
+| Key | Description |
+|-----|-------------|
+| DeviceName | Device display name |
+| DeviceClass | Device type (iPhone, iPad, Android) |
+| ModelNumber | Hardware model number |
+| ProductType | Product identifier |
+| SerialNumber | Device serial number |
+| UniqueDeviceID | Device UUID |
+| FirmwareVersion | iOS/Android version |
+| WiFiAddress | MAC address |
+
+### Error Codes
+
+| Code | Description |
+|------|-------------|
+| 0 | Success |
+| -1 | Device not connected |
+| -2 | Operation failed |
+| -3 | Insufficient storage |
+| -4 | Invalid data format |
+| -5 | Permission denied |
+
+
